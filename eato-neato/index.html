@@ -71,9 +71,8 @@ h2{font-size:clamp(40px,6vw,76px)}
 .nav{display:flex;gap:6px}
 .nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;transition:background .2s}
 .nav a:hover{background:rgba(200,57,43,.1)}
-.bag-btn{position:relative;display:flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:8px 16px 8px 12px;font-weight:700}
+.bag-btn{position:relative;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:8px 16px 8px 12px;font-weight:700}
 .bag-btn svg{width:22px;height:22px}
-.bag-count{min-width:22px;height:22px;border-radius:999px;background:var(--tomato);color:var(--paper);font-size:12px;display:grid;place-items:center;padding:0 6px}
 .bag-btn.bump{animation:bump .6s var(--ease-pop)}
 @keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.22) rotate(-6deg)}60%{transform:scale(.94) rotate(3deg)}100%{transform:scale(1)}}
 
@@ -146,9 +145,8 @@ section{scroll-margin-top:90px}
 .book-meta h4{margin:0;font:700 18px/1.25 var(--body)}
 .book-meta .price{font-family:var(--display);font-weight:800;font-size:22px;color:var(--tomato)}
 .book p{margin:4px 0 14px;font-size:15px;color:var(--ink-soft)}
-.add{margin-top:auto;align-self:flex-start;border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;transition:background .2s,color .2s,transform .35s var(--ease-pop)}
+.add{margin-top:auto;align-self:flex-start;text-decoration:none;border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;transition:background .2s,color .2s,transform .35s var(--ease-pop)}
 .add:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
-.add.added{background:var(--pea);border-color:var(--pea);color:#fff}
 .flyer{position:fixed;z-index:90;pointer-events:none;border-radius:6px;overflow:hidden;box-shadow:0 10px 24px rgba(58,30,21,.35)}
 
 /* Peek inside */
@@ -264,32 +262,7 @@ section{scroll-margin-top:90px}
 .wordmark span:hover{transform:translateY(-.12em) rotate(-6deg);color:var(--butter)}
 .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;opacity:.7;border-top:1px solid rgba(251,240,221,.2);padding-top:22px}
 
-/* Cart drawer */
-.scrim{position:fixed;inset:0;background:rgba(58,30,21,.45);opacity:0;pointer-events:none;transition:opacity .35s;z-index:60}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--paper);z-index:70;transform:translateX(105%);transition:transform .5s var(--ease-out);display:flex;flex-direction:column;border-left:3px solid var(--ink)}
-body.cart-open .scrim{opacity:1;pointer-events:auto}
-body.cart-open .drawer{transform:none}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:2px solid var(--line)}
-.drawer-head h3{font-size:30px}
-.x{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:transparent;display:grid;place-items:center}
-.x:hover{background:var(--ink);color:var(--paper)}
-.cart-items{flex:1;overflow:auto;padding:12px 24px;list-style:none;margin:0}
-.cart-items li{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line);animation:slidein .45s var(--ease-out)}
-@keyframes slidein{from{opacity:0;transform:translateX(30px)}}
-.cart-items .thumb{width:56px;height:74px;border-radius:3px 7px 7px 3px;overflow:hidden}
-.cart-items .thumb .cover{height:100%;padding:6px 6px 0 9px;border-radius:0;box-shadow:none}
-.cart-items .thumb .cover h3{font-size:9px;margin-top:2px}
-.cart-items .thumb .cover small{display:none}
-.cart-items b{display:block}
-.cart-items .rm{background:none;border:0;padding:0;font-size:14px;color:var(--tomato);text-decoration:underline;text-underline-offset:3px}
-.empty{padding:40px 24px;text-align:center;color:var(--ink-soft)}
-.empty svg{width:120px;margin:0 auto 14px}
-.drawer-foot{padding:20px 24px 26px;border-top:2px solid var(--line)}
-.tip{background:rgba(247,201,94,.35);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:16px}
-.sub{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:14px}
-.drawer-foot .btn{width:100%;justify-content:center}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .5s var(--ease-pop),visibility 0s .5s;background:var(--ink);color:var(--paper);padding:14px 22px;border-radius:999px;font-weight:600;z-index:99;max-width:calc(100% - 32px);text-align:center}
-.toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .5s var(--ease-pop)}
+
 
 /* Responsive */
 @media (max-width:960px){
@@ -340,10 +313,10 @@ body.cart-open .drawer{transform:none}
       <a href="#bundles">Bundles</a>
       <a href="#sampler">Free sampler</a>
     </nav>
-    <button class="bag-btn" id="bagBtn" aria-controls="drawer" aria-expanded="false">
+    <a class="bag-btn" id="bagBtn" href="https://eatoneato.gumroad.com">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-1.6 7.2A3 3 0 0 1 16.5 20h-9a3 3 0 0 1-2.9-2.8L3 10z"/><path d="M8 10V8a4 4 0 0 1 8 0v2"/></svg>
-      Bag <span class="bag-count" id="bagCount">0</span>
-    </button>
+      Shop
+    </a>
   </div>
 </header>
 
@@ -512,7 +485,7 @@ body.cart-open .drawer{transform:none}
         <div class="stack" data-books="weeknight,noodle,sheetpan"></div>
         <div class="bundle-row">
           <div><span class="big">$29</span><span class="was">$36</span></div>
-          <button class="btn btn-red" data-bundle="trio">Add the trio</button>
+          <a class="btn btn-red" data-bundle="trio" href="#">Buy the trio</a>
         </div>
       </article>
       <article class="bundle b">
@@ -522,7 +495,7 @@ body.cart-open .drawer{transform:none}
         <div class="stack" data-books="soup,protein,noodle,sweet,breakfast"></div>
         <div class="bundle-row">
           <div><span class="big">$49</span><span class="was">$85</span></div>
-          <button class="btn btn-red" data-bundle="pantry">Add the whole pantry</button>
+          <a class="btn btn-red" data-bundle="pantry" href="#">Buy the whole pantry</a>
         </div>
       </article>
     </div>
@@ -573,7 +546,7 @@ body.cart-open .drawer{transform:none}
     </div>
     <div class="faq" id="faqList">
       <details><summary>Is this a printed book or a download?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>A download. Each cookbook is a PDF made to read on a phone, tablet, or laptop, and it prints cleanly too.</p></div></details>
-      <details><summary>How do I get my cookbook after I buy?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>You'll get a download link on the confirmation page and in your email right away. The link doesn't expire, so you can download it again later.</p></div></details>
+      <details><summary>How do I get my cookbook after I buy?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Checkout runs through Gumroad. Right after you pay, you get a download link on screen and in your email, and your purchases stay in your Gumroad library so you can download them again later.</p></div></details>
       <details><summary>I'm a beginner. Will I keep up?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>That's who we draw them for. Every ingredient is pictured, every step shows what the pan should look like, and nothing needs special equipment.</p></div></details>
       <details><summary>What's in a bundle?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>The full cookbooks, same as buying them one at a time, for less. The Whole Pantry also includes any new cookbook we release in the next 12 months.</p></div></details>
       <details><summary>Do you cover dietary needs?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Every recipe is tagged vegetarian, gluten-free, or dairy-free where it applies, and most list a swap. Nutrition info is included per serving.</p></div></details>
@@ -598,19 +571,6 @@ body.cart-open .drawer{transform:none}
   </div>
 </footer>
 
-<!-- Cart -->
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Your bag" aria-hidden="true">
-  <div class="drawer-head"><h3>Your bag</h3><button class="x" id="closeBag" aria-label="Close bag"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
-  <ul class="cart-items" id="cartItems"></ul>
-  <div class="drawer-foot">
-    <div class="tip" id="tip"></div>
-    <div class="sub"><span>Subtotal</span><span id="subtotal">$0</span></div>
-    <button class="btn btn-red" id="checkout">Check out</button>
-  </div>
-</aside>
-<div class="toast" id="toast" role="status"></div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -618,6 +578,17 @@ body.cart-open .drawer{transform:none}
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+/* ---------- Gumroad ----------
+   Put your Gumroad store address below, and each product's permalink
+   (the part after /l/ in its Gumroad link). Bundles are their own Gumroad products. */
+const GUMROAD_STORE = 'https://eatoneato.gumroad.com';
+const GUMROAD = {
+  soup: 'soup-season', weeknight: 'weeknight-wins', noodle: 'noodle-around',
+  protein: 'protein-no-fuss', sheetpan: 'sheet-pan-supper-club', breakfast: 'rise-and-dine',
+  sweet: 'little-sweet-things', trio: 'weeknight-trio', pantry: 'whole-pantry'
+};
+const buyUrl = id => `${GUMROAD_STORE}/l/${GUMROAD[id]}`;
 
 /* ---------- Illustrations ---------- */
 const ILL = {
@@ -641,10 +612,6 @@ const BOOKS = [
   {id:'sweet', title:'Little Sweet Things', short:'Little Sweet Things', blurb:'Small-batch desserts for one to four.', price:14, bg:'#3A1E15', fg:'#F7C95E', ill:'sweet', cats:['sweet']}
 ];
 const CATS = [['all','All'],['quick','Quick dinners'],['pasta','Pasta & noodles'],['protein','High protein'],['comfort','Comfort'],['breakfast','Breakfast'],['sweet','Sweet']];
-const BUNDLES = {
-  trio:{id:'trio', title:'The Weeknight Trio', price:29, books:['weeknight','noodle','sheetpan'], bg:'#F7C95E', fg:'#C8392B'},
-  pantry:{id:'pantry', title:'The Whole Pantry', price:49, books:BOOKS.map(b=>b.id), bg:'#C8392B', fg:'#FFF8EC'}
-};
 const byId = id => BOOKS.find(b => b.id === id);
 
 const coverHTML = (b, opts = {}) => `<div class="cover" style="background:${b.bg};color:${b.fg}">
@@ -658,7 +625,7 @@ shelf.innerHTML = BOOKS.map((b, i) => `<article class="book" data-id="${b.id}" d
   <div class="cover-wrap">${coverHTML(b)}</div>
   <div class="book-meta"><h4>${b.title}</h4><span class="price">$${b.price}</span></div>
   <p>${b.blurb}</p>
-  <button class="add" data-add="${b.id}"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg><span>Add to bag</span></button>
+  <a class="add" data-add="${b.id}" href="${buyUrl(b.id)}"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg><span>Buy now</span></a>
 </article>`).join('');
 
 const chips = $('#chips');
@@ -727,40 +694,12 @@ $$('.stack').forEach(s => {
   bundle.addEventListener('pointerleave', () => $$('.mini', s).forEach(m => { m.style.transform = `rotate(${m.dataset.rot}deg)`; }));
 });
 
-/* ---------- Cart ---------- */
-let cart = [];
-try { cart = JSON.parse(localStorage.getItem('eatoCart') || '[]'); } catch (e) {}
-const bagBtn = $('#bagBtn'), drawer = $('#drawer');
-const save = () => { try { localStorage.setItem('eatoCart', JSON.stringify(cart)); } catch (e) {} };
-const itemFor = id => BUNDLES[id] || byId(id);
-
-function renderCart() {
-  $('#bagCount').textContent = cart.length;
-  const list = $('#cartItems');
-  if (!cart.length) {
-    list.innerHTML = `<li class="empty" style="display:block;border:0;animation:none">${$('#mascot').outerHTML.replace('id="mascot"', 'aria-hidden="true"').replace(/ role="img"[^>]*>/, '>')}<p><b>Your bag is empty.</b><br>Pick a cookbook and the bowl gets a snack.</p></li>`;
-  } else {
-    list.innerHTML = cart.map(id => {
-      const it = itemFor(id);
-      const thumb = BUNDLES[id] ? coverHTML({...it, ill: byId(it.books[0]).ill}) : coverHTML(it, {mini:true});
-      return `<li><div class="thumb">${thumb}</div><div><b>${it.title}</b>${BUNDLES[id] ? `<span style="font-size:13px;color:var(--ink-soft)">${it.books.length} cookbooks</span><br>` : ''}<button class="rm" data-rm="${id}">Remove</button></div><b>$${it.price}</b></li>`;
-    }).join('');
-  }
-  const total = cart.reduce((s, id) => s + itemFor(id).price, 0);
-  $('#subtotal').textContent = '$' + total;
-  const singles = cart.filter(id => !BUNDLES[id]);
-  const tip = $('#tip');
-  if (cart.includes('pantry')) tip.textContent = 'The Whole Pantry already has every cookbook in it.';
-  else if (singles.length >= 2) tip.textContent = `Tip: The Whole Pantry is $49 for all seven books.`;
-  else tip.textContent = 'Instant download. Read on your phone or print it.';
-  $$('[data-add]').forEach(b => { const on = cart.includes(b.dataset.add); b.classList.toggle('added', on); $('span', b).textContent = on ? 'In your bag' : 'Add to bag'; });
-}
-function openCart(open) {
-  document.body.classList.toggle('cart-open', open);
-  drawer.setAttribute('aria-hidden', !open);
-  bagBtn.setAttribute('aria-expanded', open);
-  if (open) $('#closeBag').focus(); else bagBtn.focus();
-}
+/* ---------- Buying ----------
+   gumroad.js turns every link to a Gumroad product into an on-page checkout overlay.
+   Before handing the click over, the cover takes a quick hop to the Shop button. */
+const bagBtn = $('#bagBtn');
+bagBtn.href = GUMROAD_STORE;
+$$('[data-bundle]').forEach(a => a.href = buyUrl(a.dataset.bundle));
 function flyTo(fromEl, html) {
   const r = fromEl.getBoundingClientRect(), t = bagBtn.getBoundingClientRect();
   if (reduce || !r.width) return Promise.resolve();
@@ -775,33 +714,23 @@ function flyTo(fromEl, html) {
     {transform: 'translate(0,0) scale(1) rotate(0)', opacity: 1},
     {transform: `translate(${dx * .35}px,${dy * .35 - 120}px) scale(.55) rotate(-14deg)`, opacity: 1, offset: .45},
     {transform: `translate(${dx}px,${dy}px) scale(.08) rotate(20deg)`, opacity: .6}
-  ], {duration: 850, easing: 'cubic-bezier(.45,0,.25,1)'});
+  ], {duration: 650, easing: 'cubic-bezier(.45,0,.25,1)'});
   return anim.finished.then(() => fly.remove());
 }
 function bump() { bagBtn.classList.remove('bump'); void bagBtn.offsetWidth; bagBtn.classList.add('bump'); }
-function add(id, sourceEl, html) {
-  if (cart.includes(id)) { openCart(true); return; }
-  if (id === 'pantry') cart = [];
-  cart.push(id); save();
-  flyTo(sourceEl, html).then(() => { renderCart(); bump(); feedBowl(); });
-  toast(`${itemFor(id).title} added to your bag`);
-}
-document.addEventListener('click', e => {
-  const a = e.target.closest('[data-add]');
-  if (a) { const card = a.closest('.book'); add(a.dataset.add, $('.cover', card), coverHTML(byId(a.dataset.add))); return; }
-  const bb = e.target.closest('[data-bundle]');
-  if (bb) { const st = $('.stack', bb.closest('.bundle')); add(bb.dataset.bundle, st, st.innerHTML ? $('.mini', st).innerHTML : ''); return; }
-  const rm = e.target.closest('[data-rm]');
-  if (rm) { cart = cart.filter(x => x !== rm.dataset.rm); save(); renderCart(); }
-});
-bagBtn.addEventListener('click', () => openCart(true));
-$('#closeBag').addEventListener('click', () => openCart(false));
-$('#scrim').addEventListener('click', () => openCart(false));
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('cart-open')) openCart(false); });
-$('#checkout').addEventListener('click', () => toast(cart.length ? 'Checkout connects to your store platform (Shopify, Gumroad, Lemon Squeezy).' : 'Add a cookbook first.'));
-
-let toastT;
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+// Capture phase, so the hop plays before gumroad.js sees the click; then the click is replayed.
+addEventListener('click', e => {
+  const a = e.target.closest('a.add, a[data-bundle]');
+  if (!a || a.dataset.go || reduce || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const isBook = a.classList.contains('add');
+  const src = isBook ? $('.cover', a.closest('.book')) : $('.stack', a.closest('.bundle'));
+  const html = isBook ? coverHTML(byId(a.dataset.add)) : $('.mini', src).innerHTML;
+  flyTo(src, html).then(() => {
+    bump(); feedBowl();
+    a.dataset.go = '1'; a.click(); delete a.dataset.go;
+  });
+}, true);
 
 /* ---------- Mascot ---------- */
 const mascot = $('#mascot'), face = $('.face', mascot), bowlAll = $('.bowl-all', mascot), extra = $('.extra', mascot);
@@ -945,7 +874,6 @@ $('#wordmark').innerHTML = 'Eato Neato'.split('').map(ch => ch === ' ' ? '<span>
 const head = $('.site-head');
 addEventListener('scroll', () => head.classList.toggle('scrolled', scrollY > 10), {passive: true});
 
-renderCart();
 
 /* ---------- Orchestrated motion (GSAP) ---------- */
 if (!G || reduce) return;
@@ -998,5 +926,6 @@ gsap.from('.faq details', {y: 24, opacity: 0, duration: .6, stagger: .06, scroll
 gsap.from('#wordmark span', {yPercent: 100, rotate: 12, opacity: 0, duration: .8, stagger: .04, ease: 'back.out(2)', scrollTrigger: {trigger: '#wordmark', start: 'top 95%'}, clearProps: 'transform'});
 })();
 </script>
+<script src="https://gumroad.com/js/gumroad.js"></script>
 </body>
 </html>
