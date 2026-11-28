@@ -133,13 +133,11 @@ section{scroll-margin-top:90px}
 .book{display:flex;flex-direction:column}
 .book[hidden]{display:none}
 .cover-wrap{perspective:900px;margin-bottom:18px}
-.cover{position:relative;aspect-ratio:3/4;border-radius:6px 14px 14px 6px;overflow:hidden;padding:18px 18px 0 24px;display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out);box-shadow:-4px 6px 0 rgba(58,30,21,.12),0 18px 30px -16px rgba(58,30,21,.45)}
+.cover{position:relative;aspect-ratio:148/210;border-radius:6px 14px 14px 6px;overflow:hidden;padding:0;display:block;background:var(--paper);transform-style:preserve-3d;transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out);box-shadow:-4px 6px 0 rgba(58,30,21,.12),0 18px 30px -16px rgba(58,30,21,.45)}
 .cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.18) 60%,rgba(0,0,0,.05))}
 .cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,70%) var(--gy,20%),rgba(255,255,255,.38),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
 .cover-wrap:hover .cover::after{opacity:1}
-.cover small{font-weight:700;font-size:11px;letter-spacing:.08em;opacity:.85}
-.cover h3{font-size:clamp(28px,2.6vw,36px);margin-top:10px;line-height:.92}
-.cover .ill{margin-top:auto;width:100%;transform:translateZ(30px)}
+.cover img{display:block;width:100%;height:100%;object-fit:cover}
 .cover .new{position:absolute;right:12px;bottom:14px;background:var(--butter);color:var(--ink);font-weight:800;font-size:13px;padding:6px 10px;border-radius:999px;transform:rotate(8deg)}
 .book-meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .book-meta h4{margin:0;font:700 18px/1.25 var(--body)}
@@ -193,10 +191,8 @@ section{scroll-margin-top:90px}
 .bundle .big{font-family:var(--display);font-weight:800;font-size:clamp(46px,5vw,64px);line-height:1}
 .bundle p{max-width:24em;margin:12px 0 0}
 .stack{position:relative;height:190px;margin:26px 0 22px}
-.stack .mini{position:absolute;bottom:0;width:120px;aspect-ratio:3/4;border-radius:4px 10px 10px 4px;overflow:hidden;box-shadow:0 12px 20px -10px rgba(0,0,0,.45);transition:transform .6s var(--ease-pop)}
-.stack .mini .cover{border-radius:0;padding:10px 10px 0 14px;box-shadow:none;height:100%}
-.stack .mini .cover h3{font-size:17px;margin-top:4px}
-.stack .mini .cover small{font-size:7px}
+.stack .mini{position:absolute;bottom:0;width:120px;aspect-ratio:148/210;border-radius:4px 10px 10px 4px;overflow:hidden;box-shadow:0 12px 20px -10px rgba(0,0,0,.45);transition:transform .6s var(--ease-pop)}
+.stack .mini .cover{border-radius:0;box-shadow:none;height:100%}
 .bundle-row{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-top:auto;flex-wrap:wrap}
 .bundle.b .btn-red{background:var(--paper);color:var(--tomato);box-shadow:0 5px 0 var(--ink)}
 .save{position:absolute;right:24px;top:24px;width:96px;height:96px;border-radius:50%;background:var(--ink);color:var(--butter);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:800;font-size:20px;line-height:1;transform:rotate(12deg)}
@@ -224,16 +220,8 @@ section{scroll-margin-top:90px}
 .sampler.done .thanks{display:block;animation:popin .6s var(--ease-pop)}
 @keyframes popin{from{transform:scale(.8);opacity:0}}
 .sample-pages{position:relative;height:clamp(360px,40vw,500px)}
-.page{position:absolute;width:58%;aspect-ratio:3/4;background:var(--paper);color:var(--ink);border-radius:14px;padding:18px;box-shadow:0 24px 40px -18px rgba(0,0,0,.5);border:3px solid var(--ink);transition:transform .6s var(--ease-pop)}
-.page h4{font-family:var(--display);font-size:22px;margin:10px 0 6px;line-height:1}
-.page .pic{background:#F8E3C3;border-radius:10px;aspect-ratio:1.4;display:grid;place-items:center}
-.page .pic svg{width:70%}
-.page ul{padding:0;margin:8px 0 0;list-style:none;font-size:12px;color:var(--ink-soft)}
-.page li{padding:3px 0;border-bottom:1px dashed var(--line)}
-.p1{left:0;top:12%;transform:rotate(-8deg)}
-.p2{right:0;top:2%;transform:rotate(6deg)}
-.sample-pages:hover .p1{transform:rotate(-13deg) translate(-14px,-6px)}
-.sample-pages:hover .p2{transform:rotate(10deg) translate(14px,-10px)}
+.sample-cover{position:absolute;left:50%;top:50%;width:min(64%,330px);height:auto;border-radius:8px 16px 16px 8px;box-shadow:-6px 8px 0 rgba(58,30,21,.25),0 30px 50px -20px rgba(0,0,0,.55);transform:translate(-50%,-50%) rotate(-5deg);transition:transform .6s var(--ease-pop)}
+.sample-pages:hover .sample-cover{transform:translate(-50%,-52%) rotate(2deg) scale(1.03)}
 .pea-pop{position:fixed;width:14px;height:14px;border-radius:50%;pointer-events:none;z-index:95}
 
 /* FAQ */
@@ -277,8 +265,6 @@ section{scroll-margin-top:90px}
 @media (max-width:560px){
   .brand span{display:none}
   .shelf{grid-template-columns:repeat(2,1fr);gap:22px 14px}
-  .cover{padding:12px 12px 0 18px}
-  .cover h3{font-size:22px}
   .book-meta{flex-direction:column;gap:0}
   .book-meta h4{font-size:16px}
   .book p{display:none}
@@ -522,17 +508,8 @@ section{scroll-margin-top:90px}
         <p>Check your inbox for A Little Taste of Eato Neato. If it's not there in five minutes, peek in your promotions folder.</p>
       </div>
     </div>
-    <div class="sample-pages" aria-hidden="true">
-      <div class="page p1">
-        <div class="pic" data-ill="soup"></div>
-        <h4>Tomato soup</h4>
-        <ul><li>2 lb ripe tomatoes</li><li>1 red onion</li><li>6 cloves garlic</li><li>3 tbsp olive oil</li></ul>
-      </div>
-      <div class="page p2">
-        <div class="pic" data-ill="noodle"></div>
-        <h4>Garlic butter noodles</h4>
-        <ul><li>200g egg noodles</li><li>3 tbsp butter</li><li>Soy, honey, chili</li><li>Spring onions</li></ul>
-      </div>
+    <div class="sample-pages">
+      <img class="sample-cover" src="assets/covers/sampler.png" width="558" height="792" alt="Cover of A Little Taste of Eato Neato, the free 10-recipe sampler">
     </div>
   </div>
 </section>
@@ -590,15 +567,6 @@ const GUMROAD = {
 };
 const buyUrl = id => `${GUMROAD_STORE}/l/${GUMROAD[id]}`;
 
-/* ---------- Illustrations ---------- */
-const ILL = {
-  noodle:`<svg viewBox="0 0 200 150"><path d="M30 70h140c0 40-30 66-70 66S30 110 30 70z" fill="#E5553A"/><path d="M26 66h148v10H26z" rx="5" fill="#C8392B"/><g fill="none" stroke="#FCD877" stroke-width="6" stroke-linecap="round"><path d="M50 68c10-20 20 10 30-12s20 14 30-8 20 12 30-6 14 10 16 4"/><path d="M60 66c8-14 18 6 26-8s18 10 26-6 16 8 24-4"/></g><circle cx="80" cy="56" r="6" fill="#4F9B4B"/><circle cx="128" cy="52" r="5" fill="#4F9B4B"/><path d="M120 10L84 64M138 14L98 66" stroke="#3A1E15" stroke-width="5" stroke-linecap="round"/></svg>`,
-  skillet:`<svg viewBox="0 0 200 150"><rect x="140" y="80" width="60" height="14" rx="7" fill="#3A1E15"/><circle cx="90" cy="86" r="58" fill="#3A1E15"/><circle cx="90" cy="86" r="48" fill="#5a3a2e"/><circle cx="72" cy="74" r="16" fill="#E5553A"/><circle cx="108" cy="98" r="14" fill="#F7C95E"/><circle cx="104" cy="66" r="9" fill="#4F9B4B"/><circle cx="70" cy="104" r="8" fill="#4F9B4B"/><path d="M80 90l14-6" stroke="#FFF8EC" stroke-width="4" stroke-linecap="round"/></svg>`,
-  protein:`<svg viewBox="0 0 200 150"><ellipse cx="100" cy="128" rx="80" ry="12" fill="#3A1E15" opacity=".15"/><path d="M50 96c-10-40 30-70 60-50c22 14 18 44-6 56c-22 10-48 8-54-6z" fill="#D9862F"/><path d="M104 96l40 20" stroke="#FFF8EC" stroke-width="10" stroke-linecap="round"/><circle cx="148" cy="112" r="9" fill="#FFF8EC"/><circle cx="154" cy="122" r="8" fill="#FFF8EC"/><ellipse cx="150" cy="56" rx="26" ry="20" fill="#FFF8EC"/><circle cx="150" cy="56" r="11" fill="#F7C95E"/></svg>`,
-  soup:`<svg viewBox="0 0 200 150"><g fill="none" stroke="#FFF8EC" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M76 34c-8-8 8-14 0-24"/><path d="M100 30c-8-8 8-14 0-24"/><path d="M124 34c-8-8 8-14 0-24"/></g><rect x="20" y="64" width="22" height="12" rx="6" fill="#3A1E15"/><rect x="158" y="64" width="22" height="12" rx="6" fill="#3A1E15"/><path d="M36 54h128v50c0 20-14 34-34 34H70c-20 0-34-14-34-34z" fill="#2F5E3F"/><rect x="30" y="48" width="140" height="14" rx="7" fill="#3A1E15"/><ellipse cx="100" cy="55" rx="62" ry="5" fill="#E5553A"/><circle cx="100" cy="94" r="12" fill="#F7C95E" opacity=".6"/></svg>`,
-  sweet:`<svg viewBox="0 0 200 150"><path d="M64 84h72l-10 56H74z" fill="#E5553A"/><g stroke="#C8392B" stroke-width="3"><path d="M82 86l4 52M100 86v52M118 86l-4 52"/></g><circle cx="74" cy="78" r="18" fill="#FFF8EC"/><circle cx="126" cy="78" r="18" fill="#FFF8EC"/><circle cx="100" cy="70" r="24" fill="#FFF8EC"/><circle cx="100" cy="46" r="16" fill="#FFF8EC"/><circle cx="100" cy="26" r="10" fill="#C8392B"/><path d="M100 18c4-8 10-10 16-10" stroke="#2F5E3F" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#F7C95E"><rect x="84" y="62" width="8" height="3" rx="1.5" transform="rotate(30 88 63)"/><rect x="110" y="70" width="8" height="3" rx="1.5" transform="rotate(-20 114 71)"/><rect x="96" y="44" width="8" height="3" rx="1.5"/></g></svg>`
-};
-
 /* ---------- Data ---------- */
 const BOOKS = [
   {id:'soup', title:'Soup Season', short:'Soup Season', blurb:'Cozy pots for cold nights. 12 recipes.', price:12, bg:'#C8392B', fg:'#FFF8EC', ill:'soup', cats:['comfort'], isNew:true},
@@ -610,10 +578,8 @@ const BOOKS = [
 const CATS = [['all','All'],['quick','Quick dinners'],['pasta','Pasta & noodles'],['protein','High protein'],['comfort','Comfort'],['sweet','Sweet']];
 const byId = id => BOOKS.find(b => b.id === id);
 
-const coverHTML = (b, opts = {}) => `<div class="cover" style="background:${b.bg};color:${b.fg}">
-  <small>EATO NEATO</small><h3>${b.title}</h3>
-  ${b.isNew && !opts.mini ? '<span class="new">New!</span>' : ''}
-  <div class="ill">${ILL[b.ill] || ''}</div></div>`;
+const COVER_FILE = {soup: 'soup-season', weeknight: 'weeknight-wins', noodle: 'noodle-around', protein: 'protein-no-fuss', sweet: 'little-sweet-things'};
+const coverHTML = (b, opts = {}) => `<div class="cover"><img src="assets/covers/${COVER_FILE[b.id]}.png" width="558" height="792" alt="${opts.mini ? '' : b.title + ' cover'}" loading="lazy">${b.isNew && !opts.mini ? '<span class="new">New!</span>' : ''}</div>`;
 
 /* ---------- Shelf ---------- */
 const shelf = $('#shelf');
@@ -808,8 +774,6 @@ if (!reduce && 'IntersectionObserver' in window) {
   }, {threshold: .5}).observe($('.phone'));
 }
 
-/* Sample pages illustrations */
-$$('[data-ill]').forEach(el => el.innerHTML = ILL[el.dataset.ill]);
 
 /* ---------- Sampler form ---------- */
 $('#form').addEventListener('submit', e => {
@@ -916,8 +880,7 @@ gsap.from('.step-btn', {x: -40, opacity: 0, duration: .6, stagger: .08, scrollTr
 const noTrans = els => ({onStart: () => els.forEach(e => e.style.transition = 'none'), onComplete: () => els.forEach(e => e.style.transition = '')});
 $$('.stack').forEach(s => { const m = $$('.mini', s); gsap.from(m, {y: 120, opacity: 0, duration: .8, stagger: .07, ease: 'back.out(1.6)', scrollTrigger: {trigger: s, start: 'top 85%'}, ...noTrans(m), onComplete: () => m.forEach(e => { e.style.transition = ''; e.style.transform = `rotate(${e.dataset.rot}deg)`; })}); });
 gsap.from('.save', {scale: 0, rotate: -180, duration: .8, ease: 'back.out(2)', stagger: .15, scrollTrigger: {trigger: '.bundles', start: 'top 75%'}});
-const pages = $$('.page');
-gsap.from(pages, {y: -80, scale: 1.15, opacity: 0, duration: .7, stagger: .2, ease: 'power4.in', scrollTrigger: {trigger: '.sample-pages', start: 'top 75%'}, onStart: () => pages.forEach(e => e.style.transition = 'none'), onComplete: () => { gsap.set(pages, {clearProps: 'all'}); }});
+gsap.from('.sample-pages', {y: -90, rotate: -12, scale: 1.1, opacity: 0, duration: .9, ease: 'back.out(1.6)', scrollTrigger: {trigger: '.sample-pages', start: 'top 75%'}});
 gsap.from('.faq details', {y: 24, opacity: 0, duration: .6, stagger: .06, scrollTrigger: {trigger: '#faqList', start: 'top 85%'}});
 gsap.from('#wordmark span', {yPercent: 100, rotate: 12, opacity: 0, duration: .8, stagger: .04, ease: 'back.out(2)', scrollTrigger: {trigger: '#wordmark', start: 'top 95%'}, clearProps: 'transform'});
 })();

@@ -20,6 +20,11 @@ for (const slug of ORDER) books[slug] = (await import(pathToFileURL(path.join(he
 for (const b of Object.values(books)) b.accent = ACCENT[b.slug] || b.bg;
 
 const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(here, '..', 'eato-neato', 'assets', 'logo.png')).toString('base64');
+// Fonts are embedded so renders never depend on the network (both are SIL Open Font License).
+const font = f => 'data:font/woff2;base64,' + fs.readFileSync(path.join(here, 'fonts', f)).toString('base64');
+const FONTS = `@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-stretch:75% 100%;src:url(${font('bricolage-grotesque.woff2')}) format('woff2');}
+@font-face{font-family:'Figtree';font-weight:300 900;src:url(${font('figtree.woff2')}) format('woff2');}
+`;
 const mins = m => String(m).replace(/^(\d+)/, '$1 min');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -226,8 +231,7 @@ function backPage(b, others, heading, text) {
 
 function htmlDoc(b, body) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(b.title)} | Eato Neato</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=block" rel="stylesheet">
-<style>${css(b)}</style></head><body>${body}</body></html>`;
+<style>${FONTS}${css(b)}</style></head><body>${body}</body></html>`;
 }
 
 /* ---------- Book assembly ---------- */
@@ -263,7 +267,8 @@ function buildSampler() {
 
 /* ---------- Render ---------- */
 const outDir = path.join(here, 'dist'), tmpDir = path.join(here, '.build');
-fs.mkdirSync(outDir, { recursive: true }); fs.mkdirSync(tmpDir, { recursive: true });
+const coverDir = path.join(here, '..', 'eato-neato', 'assets', 'covers');
+for (const d of [outDir, tmpDir, coverDir]) fs.mkdirSync(d, { recursive: true });
 const chrome = findChrome();
 const want = process.argv.slice(2);
 const jobs = [...ORDER.map(s => [s, () => buildBook(books[s]), `Eato Neato - ${books[s].title.replace(',', '')}.pdf`]),
@@ -277,4 +282,14 @@ for (const [slug, make, file] of jobs) {
   execFileSync(chrome, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--run-all-compositor-stages-before-draw',
     '--virtual-time-budget=20000', `--print-to-pdf=${pdf}`, pathToFileURL(html).href], { stdio: 'ignore' });
   console.log('built', file, (fs.statSync(pdf).size / 1024).toFixed(0) + ' KB');
+
+  // Cover image for the website (same artwork as page 1 of the PDF).
+  const doc = fs.readFileSync(html, 'utf8');
+  const cover = doc.slice(doc.indexOf('<section class="page cover">'), doc.indexOf('</section>') + 10);
+  const coverHtml = path.join(tmpDir, slug + '-cover.html');
+  fs.writeFileSync(coverHtml, doc.replace(/<body>[\s\S]*<\/body>/, () => `<body style="margin:0;overflow:hidden">${cover}</body>`));
+  const png = path.join(coverDir, slug + '.png');
+  execFileSync(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1.5',
+    '--window-size=559,794', '--virtual-time-budget=20000', `--screenshot=${png}`, pathToFileURL(coverHtml).href], { stdio: 'ignore' });
+  console.log('cover', path.relative(path.join(here, '..'), png), (fs.statSync(png).size / 1024).toFixed(0) + ' KB');
 }

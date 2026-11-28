@@ -3,7 +3,7 @@ export default {
   title: 'Soup Season',
   sub: 'Twelve cozy pots for cold nights',
   bg: '#C8392B', fg: '#FFF8EC', tint: '#F9E1D9',
-  cover: 'pot|#E5553A|#F7C95E,#4F9B4B|lightsteam',
+  cover: 'pot|#E5553A|#F7C95E,#4F9B4B',
   hello: 'There\'s a soup for every kind of cold night: the one where you need comfort, the one where you need a vegetable, and the one where you just want to dunk bread in something. Most of these freeze beautifully, so make the big batch and thank yourself later.',
   recipes: [
     {
