@@ -204,21 +204,10 @@ section{scroll-margin-top:90px}
 .sampler h2{color:var(--paper);font-size:clamp(46px,7vw,96px)}
 .sampler .lede{color:rgba(255,248,236,.88)}
 .form{margin-top:30px;max-width:480px}
-.form label{display:block;font-weight:700;margin-bottom:8px}
-.field{display:flex;background:var(--paper);border-radius:999px;padding:6px;border:3px solid var(--ink);transition:transform .3s}
-.field.shake{animation:shake .45s}
-@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.field input{flex:1;min-width:0;border:0;background:transparent;font:inherit;padding:0 16px;color:var(--ink);outline:none}
-.field .btn{padding:13px 22px;box-shadow:none;background:var(--ink);color:var(--paper)}
-.field .btn:hover{transform:none;background:var(--basil)}
-.form-msg{min-height:1.6em;margin:10px 4px 0;font-weight:600;color:var(--butter)}
-.fine{font-size:13px;opacity:.75;margin-top:6px}
-.thanks{display:none;background:var(--paper);color:var(--ink);border-radius:26px;padding:26px 28px;margin-top:30px;max-width:480px;border:3px solid var(--ink)}
-.thanks h3{font-size:30px;color:var(--tomato)}
-.thanks p{margin:8px 0 0}
-.sampler.done .form{display:none}
-.sampler.done .thanks{display:block;animation:popin .6s var(--ease-pop)}
-@keyframes popin{from{transform:scale(.8);opacity:0}}
+.btn-cream{background:var(--paper);color:var(--tomato);box-shadow:0 5px 0 var(--ink);font-size:18px;padding:18px 30px}
+.btn-cream:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}
+.btn-cream:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.fine{font-size:14px;opacity:.85;margin-top:18px;max-width:30em}
 .sample-pages{position:relative;height:clamp(360px,40vw,500px)}
 .sample-cover{position:absolute;left:50%;top:50%;width:min(64%,330px);height:auto;border-radius:8px 16px 16px 8px;box-shadow:-6px 8px 0 rgba(58,30,21,.25),0 30px 50px -20px rgba(0,0,0,.55);transform:translate(-50%,-50%) rotate(-5deg);transition:transform .6s var(--ease-pop)}
 .sample-pages:hover .sample-cover{transform:translate(-50%,-52%) rotate(2deg) scale(1.03)}
@@ -271,9 +260,6 @@ section{scroll-margin-top:90px}
   .add{padding:8px 14px;font-size:14px;margin-top:10px}
   .sort{width:100%}
   .sort select{flex:1}
-  .field{flex-direction:column;border-radius:24px;gap:6px}
-  .field input{padding:12px 14px}
-  .field .btn{justify-content:center}
   .stack .mini{width:92px}
   .save{width:76px;height:76px;font-size:16px}
 }
@@ -494,18 +480,9 @@ section{scroll-margin-top:90px}
     <div>
       <h2 class="reveal">Ten recipes, on the house.</h2>
       <p class="lede reveal">Get A Little Taste of Eato Neato: ten full recipes pulled from across the collection, illustrated the same way as the real books. Yours to keep.</p>
-      <form class="form" id="form" novalidate>
-        <label for="email">Where should we send it?</label>
-        <div class="field" id="field">
-          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-          <button class="btn" type="submit">Send my recipes</button>
-        </div>
-        <p class="form-msg" id="formMsg" role="status"></p>
-        <p class="fine">You'll get the sampler plus the occasional recipe. Unsubscribe whenever you like.</p>
-      </form>
-      <div class="thanks" id="thanks" tabindex="-1">
-        <h3>It's on its way.</h3>
-        <p>Check your inbox for A Little Taste of Eato Neato. If it's not there in five minutes, peek in your promotions folder.</p>
+      <div class="form">
+        <a class="btn btn-cream" id="samplerBtn" href="https://eatoneato.gumroad.com/l/a-little-taste">Get the free sampler</a>
+        <p class="fine">Enter $0 at checkout and Gumroad emails you the PDF. We'll let you know when new cookbooks land, and you can unsubscribe whenever you like.</p>
       </div>
     </div>
     <div class="sample-pages">
@@ -563,7 +540,7 @@ const GUMROAD_STORE = 'https://eatoneato.gumroad.com';
 const GUMROAD = {
   soup: 'soup-season', weeknight: 'weeknight-wins', noodle: 'noodle-around',
   protein: 'protein-no-fuss',
-  sweet: 'little-sweet-things', trio: 'weeknight-trio', pantry: 'whole-pantry'
+  sweet: 'little-sweet-things', trio: 'weeknight-trio', pantry: 'whole-pantry', sampler: 'a-little-taste'
 };
 const buyUrl = id => `${GUMROAD_STORE}/l/${GUMROAD[id]}`;
 
@@ -775,19 +752,11 @@ if (!reduce && 'IntersectionObserver' in window) {
 }
 
 
-/* ---------- Sampler form ---------- */
-$('#form').addEventListener('submit', e => {
-  e.preventDefault();
-  const v = $('#email').value.trim(), msg = $('#formMsg'), field = $('#field');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
-    msg.textContent = v ? 'That email looks off. Check for a typo?' : 'Add your email so we know where to send it.';
-    field.classList.remove('shake'); void field.offsetWidth; field.classList.add('shake');
-    $('#email').focus(); return;
-  }
-  msg.textContent = '';
-  const btn = $('.field .btn'), r = btn.getBoundingClientRect();
-  $('#sampler').classList.add('done');
-  $('#thanks').focus({preventScroll: true});
+/* ---------- Free sampler (a $0 Gumroad product; gumroad.js opens the checkout) ---------- */
+const samplerBtn = $('#samplerBtn');
+samplerBtn.href = buyUrl('sampler');
+samplerBtn.addEventListener('click', () => {
+  const r = samplerBtn.getBoundingClientRect();
   if (!reduce) confetti(r.left + r.width / 2, r.top + r.height / 2);
 });
 function confetti(x, y) {
