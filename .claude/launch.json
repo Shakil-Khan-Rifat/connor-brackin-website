@@ -73,6 +73,21 @@
         "--strictPort"
       ],
       "port": 5183
+    },
+    {
+      "name": "ernest-lazard",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "ernest-lazard",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5185",
+        "--strictPort"
+      ],
+      "port": 5185
     }
   ]
 }
