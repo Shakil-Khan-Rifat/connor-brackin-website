@@ -58,6 +58,21 @@
         "--strictPort"
       ],
       "port": 5181
+    },
+    {
+      "name": "esther-tuliomanu",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "esther-tuliomanu",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5183",
+        "--strictPort"
+      ],
+      "port": 5183
     }
   ]
 }
