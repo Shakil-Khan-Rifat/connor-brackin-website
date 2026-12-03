@@ -88,6 +88,21 @@
         "--strictPort"
       ],
       "port": 5185
+    },
+    {
+      "name": "coach-leo",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "coach-leo",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5187",
+        "--strictPort"
+      ],
+      "port": 5187
     }
   ]
 }
