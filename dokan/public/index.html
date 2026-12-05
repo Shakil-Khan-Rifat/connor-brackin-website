@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>অনলাইন শপ</title>
+  <meta name="description" content="সারা বাংলাদেশে ক্যাশ অন ডেলিভারি। পণ্য হাতে পেয়ে টাকা দিন।">
+  <meta name="theme-color" content="#f7f4ef">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/store.css">
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="announce" id="announce"></div>
+
+  <header class="header" id="header">
+    <div class="wrap">
+      <a href="/" class="logo" id="logo" data-link></a>
+      <nav class="nav" id="nav"></nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="openSearch" aria-label="খুঁজুন"></button>
+        <a class="icon-btn" href="/wishlist" data-link aria-label="পছন্দের তালিকা" id="wishBtn"></a>
+        <button class="icon-btn" id="openCart" aria-label="কার্ট"></button>
+        <button class="icon-btn menu-btn" id="openMenu" aria-label="মেনু"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav"></div>
+
+  <main id="app"></main>
+  <footer id="footer"></footer>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="শপিং কার্ট"></aside>
+
+  <div class="search" id="search" role="dialog" aria-label="পণ্য খুঁজুন">
+    <button class="icon-btn close" id="closeSearch" aria-label="বন্ধ করুন"></button>
+    <div class="wrap">
+      <label class="search-box">
+        <span id="searchIcon"></span>
+        <input id="searchInput" type="search" placeholder="কী খুঁজছেন?" autocomplete="off">
+      </label>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="/js/store.js" defer></script>
+</body>
+</html>

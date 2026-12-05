@@ -103,6 +103,14 @@
         "--strictPort"
       ],
       "port": 5187
+    },
+    {
+      "name": "dokan",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "dokan/server.js"
+      ],
+      "port": 5189
     }
   ]
 }
