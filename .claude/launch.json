@@ -111,6 +111,21 @@
         "dokan/server.js"
       ],
       "port": 5189
+    },
+    {
+      "name": "one-spark-fitness",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "one-spark-fitness",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5191",
+        "--strictPort"
+      ],
+      "port": 5191
     }
   ]
 }
